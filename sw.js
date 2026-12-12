@@ -1,8 +1,8 @@
 'use strict';
 // Store only the workbench shell. Some older sibling apps clear shared Cache Storage on upgrade.
-const version='20261213-1';
+const version='20261213-2';
 const root=self.registration.scope;
-const files=['index.html','styles.css','app.js','icons.js','catalog.js','manifest.webmanifest','bowl.svg','icons/apple-touch-icon.png','icons/icon-192.png','icons/icon-512.png'];
+const files=['index.html','styles.css','app.js','icons.js','catalog.js','today.js','manifest.webmanifest','bowl.svg','icons/apple-touch-icon.png','icons/icon-192.png','icons/icon-512.png'];
 const db=new Promise((resolve,reject)=>{
  const open=indexedDB.open('diet-workbench-static',1);
  open.onupgradeneeded=()=>open.result.createObjectStore('shell');

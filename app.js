@@ -41,6 +41,7 @@ function home(){
  return `<header class="title"><div><div class="date">${icon('sun',16)}<span id="today">${time}</span></div>
  <h1>饮食打卡工作台</h1></div><button class="circle" data-action="search" aria-label="查找应用">${icon('search')}</button></header>
  <div class="dashboard"><div>
+ <section aria-label="今日汇总" id="overview">${Today.overview()}</section>
  <article class="hero">
  <img src="./bowl.svg" alt="">
  <div class="intro"><button data-action="pick" class="change">当前计划 <span>${icon('swap',14)} 更换</span></button>
@@ -92,8 +93,9 @@ function mine(){
  <h2 class="label">使用说明</h2>
  <div class="list mine"><details open><summary>添加到 iPhone 主屏幕</summary><p>在 Safari 中打开工作台，点分享，选择「添加到主屏幕」，再点「添加」。从微信打开时，请先转到 Safari。</p></details>
  <details><summary>怎样调整首页？</summary><p>点「更换」选择当前计划。应用库里的星标用来收藏，前四个显示在首页。在「管理」中点上移箭头，可调整顺序。</p></details>
- <details><summary>以前的记录在哪里？</summary><p>每款应用仍在原网址独立保存数据。工作台不汇总或迁移饮食和体重记录。主屏幕、Safari 和旧图标可能使用不同的本机存储。看不到旧记录时，请先从原入口查看，保留旧图标和网站数据。</p></details>
- <details><summary>联网与隐私</summary><p>工作台仅在本机保存所选计划、收藏和最近打开的应用。最近打开不代表已打卡。离线可查看已缓存的工作台，打开各应用时建议联网。</p></details></div>
+ <details><summary>汇总怎么计算？</summary><p>按手机本地日期读取。晨重优先用晚秤，公斤换算成斤。热量优先轻记热量，按餐次合计，全天总量不与分餐重复相加。可在「查看明细」调整。轻盈生活与部分独立应用共用记录，只计一次。仅有计时、轮次、计划或预测时不会推算打卡数据。</p></details>
+ <details><summary>以前的记录在哪里？</summary><p>每款应用仍在原网址独立保存数据。工作台在本机读取同一浏览环境内的今日记录。原记录保留在各应用中，不自动迁移。主屏幕、Safari 和旧图标可能使用不同的本机存储。看不到旧记录时，请先从原入口查看，保留旧图标和网站数据。</p></details>
+ <details><summary>联网与隐私</summary><p>工作台仅在本机保存所选计划、收藏、最近打开的应用和今天的来源选择与补记。汇总结果不会上传。最近打开不代表已打卡。离线可查看已缓存的工作台，打开各应用时建议联网。</p></details></div>
  <p class="foot">各餐单仅供记录和查阅。请按自身情况选择，无需同时执行多个计划。</p>`;
 }
 function render(){
@@ -167,6 +169,7 @@ function closeApp(){
  render();window.scrollTo(0,y);
 }
 const actions={
+ details(){Today.show()},automatic:Today.automatic,
  search(){go(1);$('#query').focus()},
  manage(){sheet('manage')},pick(){sheet('pick')},recent(){sheet('recent')},
  library(){modal.close();go(1)},dismiss(){modal.close()},close:closeApp,
@@ -177,6 +180,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');
  if(!b)return;
  const d=b.dataset;
+ if(d.summaryMeal!==undefined)Today.show(+d.summaryMeal);
  if(d.action)actions[d.action]();
  if(d.page!==undefined)go(+d.page);
  if(d.group!==undefined)go(1,+d.group);
@@ -204,8 +208,9 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!viewer.hidden)closeApp()});
 for(const type of ['gesturestart','gesturechange','gestureend'])document.addEventListener(type,e=>e.preventDefault(),{passive:false});
-function updateDate(){if($('#today'))$('#today').textContent=dateLabel().replace('星期','　星期')}
+function updateDate(){Today.refresh();if($('#today'))$('#today').textContent=dateLabel().replace('星期','　星期')}
 document.addEventListener('visibilitychange',updateDate);
-setInterval(updateDate,60000);
+setInterval(updateDate,30000);
+Today.bind();
 render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>notify('当前仅支持联网使用'));
