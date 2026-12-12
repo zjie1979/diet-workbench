@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 240" fill="none">
+<defs>
+ <linearGradient id="rim" x1="0" x2=".8" y2="1"><stop stop-color="#fffdf0"/><stop offset="1" stop-color="#d5debc"/></linearGradient>
+ <linearGradient id="porcelain" x1=".1" x2=".9" y2=".86"><stop stop-color="#fffdf6"/><stop offset=".66" stop-color="#fff7dc"/><stop offset="1" stop-color="#dfd7ad"/></linearGradient>
+ <linearGradient id="leaf" x1=".4" y1="0" x2=".5" y2="1"><stop stop-color="#93bc56"/><stop offset="1" stop-color="#2c8051"/></linearGradient>
+ <radialGradient id="red" cx=".28" cy=".2" r=".78"><stop stop-color="#ff9261"/><stop offset=".67" stop-color="#fa5836"/><stop offset="1" stop-color="#d94023"/></radialGradient>
+ <pattern id="cloth" patternUnits="userSpaceOnUse" width="22" height="22"><rect width="22" height="22" fill="#fff4cf"/><path stroke="#f79859" stroke-width="9" opacity=".55" d="M6 0v22M0 6h22"/></pattern>
+ <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+ <g id="greens"><path d="M0 8Q-30-1-20-16Q-30-29-15-34C-17-50 4-54 9-43Q26-46 22-30Q36-15 16-11Q23 3 0 8" fill="url(#leaf)"/><path d="M1 8L0-38M0-19l12-10M0-8L-13-20" stroke="#c6dc7b" stroke-width="2.2" stroke-linecap="round"/></g>
+ <g id="tomato"><circle r="17" fill="url(#red)"/><ellipse cx="-6" cy="-9" rx="5" ry="2.6" transform="rotate(-25 -6 -9)" fill="#ffb696"/></g>
+ <g id="slice"><ellipse rx="21" ry="16" fill="#226449"/><ellipse cy="-3" rx="20" ry="15" fill="#64a450"/><ellipse cy="-3" rx="16" ry="12" fill="#d6e991"/><path d="M0-12v6m7 5L2-3M-9 0l6-2" stroke="#fff7bc" stroke-width="4" stroke-linecap="round"/></g>
+</defs>
+<rect x="147" y="98" width="156" height="152" rx="13" transform="rotate(21 225 174)" fill="url(#cloth)"/>
+<path d="M29 59q-4-14-18-12q4 13 18 12M34 54q10-10 2-21q-8 9-2 21" fill="#61904c"/>
+<path d="M98 15v15m-7-8h14M22 157v13m-6-7h12" stroke="#df8b3e" stroke-width="3.6" stroke-linecap="round"/>
+<ellipse cx="139" cy="188" rx="85" ry="19" filter="url(#soft)" fill="#995619" opacity=".22"/>
+<g transform="rotate(24 181 99)">
+ <path d="M174 96V13q0-11 10-11t10 11v83" fill="#b2602a"/><path d="M176 96V11q0-9 8-9t8 9v85" fill="#dc8741"/><path d="M180 12v53" stroke="#f8b763" stroke-linecap="round" stroke-width="3"/>
+ <ellipse cx="184" cy="95" rx="21" ry="29" fill="#b2602a"/>
+</g>
+<path d="M32 111C34 153 68 191 107 193h46c42-6 73-48 75-82" fill="url(#porcelain)"/>
+<path d="M47 147c37 36 127 42 165 0" stroke="#d2d6ae" stroke-width="3"/>
+<ellipse cx="130" cy="111" rx="98" ry="48" fill="#ffffef"/>
+<ellipse cx="130" cy="110" rx="92" ry="42" fill="url(#rim)"/>
+<ellipse cx="130" cy="113" rx="87" ry="36" fill="#397e4d"/>
+<use href="#greens" transform="translate(88 102) rotate(-40) scale(1.2)"/>
+<use href="#greens" transform="translate(127 93) rotate(-13) scale(1.15)"/>
+<use href="#greens" transform="translate(158 103) rotate(32) scale(1.17)"/>
+<use href="#greens" transform="translate(192 117) rotate(60)"/>
+<use href="#greens" transform="translate(69 124) rotate(-63) scale(.9)"/>
+<use href="#tomato" x="89" y="84"/>
+<use href="#tomato" x="61" y="104"/>
+<use href="#tomato" x="98" y="112"/>
+<use href="#slice" transform="translate(154 91) rotate(-36)"/>
+<use href="#slice" transform="translate(169 101) rotate(-36)"/>
+<use href="#slice" transform="translate(185 114) rotate(-36)"/>
+<g transform="translate(124 109) rotate(-27)">
+ <ellipse rx="33" ry="39" cy="4" fill="#d5b674"/>
+ <ellipse rx="33" ry="39" fill="#fffdf2"/>
+ <circle r="20" cy="4" fill="#f29820"/><circle r="19" cy="2" fill="#ffbb24"/>
+ <path d="M-12-4q2-6 10-7" stroke="#ffe59c" stroke-width="4" stroke-linecap="round"/>
+</g>
+<use href="#greens" transform="translate(120 144) rotate(-72) scale(.87)"/>
+<use href="#tomato" x="160" y="127"/>
+<path d="M40 118Q130 184 220 118Q213 151 135 158Q66 157 40 118" fill="#fffdeb"/>
+<path d="M128 59l4 2m-12-7 2-4m47 23 3-2M92 131l5 1m-12 3 4 1m108-49 4-3m-138 5 3-2" stroke="#ffe699" stroke-width="3" stroke-linecap="round"/>
+<path d="M63 203q-4-15-20-11q4 14 20 11M68 204q-1 15 17 13q-5-15-17-13" fill="#739944"/>
+</svg>
